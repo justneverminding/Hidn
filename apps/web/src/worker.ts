@@ -17,7 +17,7 @@ import anonymousVerifierWasm from "../../../packages/anonymous-zk/wasm/bn128.was
 // Keep the edge verifier bundle fresh when its shared anonymous-zk runtime changes.
 
 const CIPHERSCAN_RECENT_BLOCKS_URL =
-  "https://api.mainnet.cipherscan.app/api/blocks?limit=1";
+  "https://api.zecblock.com/v1/blocks?limit=1";
 const SHIELDEDSCAN_STATUS_URL = "https://api.shieldedscan.xyz/v1/status";
 const SHIELDEDSCAN_SUPPLY_URL = "https://api.shieldedscan.xyz/v1/supply";
 const MAIN_ROOM_ID = "HIDN-MAIN-ROOM";
@@ -3862,7 +3862,7 @@ const worker = {
         });
 
         if (!upstream.ok) {
-          return jsonResponse({ error: "CipherScan mainnet data is unavailable." }, 502);
+          return jsonResponse({ error: "ZecBlock mainnet data is unavailable." }, 502);
         }
 
         const body = await upstream.text();
@@ -3874,7 +3874,7 @@ const worker = {
           },
         });
       } catch {
-        return jsonResponse({ error: "CipherScan mainnet data is unavailable." }, 502);
+        return jsonResponse({ error: "ZecBlock mainnet data is unavailable." }, 502);
       }
     }
 

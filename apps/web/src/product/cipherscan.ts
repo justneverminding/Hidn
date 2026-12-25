@@ -2,7 +2,7 @@ const CIPHERSCAN_TIP_URL = "/api/zcash-tip";
 const CIPHERSCAN_REQUEST_TIMEOUT_MS = 8_000;
 
 interface CipherScanRecentBlocksResponse {
-  blocks?: Array<{
+  data?: Array<{
     height?: number | string;
   }>;
 }
@@ -12,18 +12,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function parseBlockHeight(payload: unknown): number {
-  if (!isRecord(payload) || !Array.isArray(payload.blocks) || payload.blocks.length === 0) {
-    throw new Error("CipherScan returned no recent blocks.");
+  if (!isRecord(payload) || !Array.isArray(payload.data) || payload.data.length === 0) {
+    throw new Error("ZecBlock returned no recent blocks.");
   }
 
-  const block = payload.blocks[0];
+  const block = payload.data[0];
   if (!isRecord(block)) {
-    throw new Error("CipherScan returned an invalid block.");
+    throw new Error("ZecBlock returned an invalid block.");
   }
 
   const height = typeof block.height === "number" ? block.height : Number(block.height);
   if (!Number.isSafeInteger(height) || height < 0) {
-    throw new Error("CipherScan returned an invalid block height.");
+    throw new Error("ZecBlock returned an invalid block height.");
   }
 
   return height;
@@ -41,12 +41,12 @@ export async function fetchCipherScanMainnetTip(): Promise<number> {
     });
 
     if (!response.ok) {
-      throw new Error(`CipherScan returned HTTP ${response.status}.`);
+      throw new Error(`ZecBlock returned HTTP ${response.status}.`);
     }
 
     const contentType = response.headers.get("content-type") ?? "";
     if (!contentType.includes("application/json")) {
-      throw new Error("CipherScan returned a non-JSON response.");
+      throw new Error("ZecBlock returned a non-JSON response.");
     }
 
     const payload = (await response.json()) as CipherScanRecentBlocksResponse;
