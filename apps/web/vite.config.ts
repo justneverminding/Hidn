@@ -165,8 +165,8 @@ const apiProxy = {
   },
   "/api/zcash-tip": {
     changeOrigin: true,
-    rewrite: () => "/api/blocks?limit=1",
-    target: "https://api.mainnet.cipherscan.app",
+    rewrite: () => "/v1/blocks?limit=1",
+    target: "https://api.zecblock.com",
   },
 };
 
